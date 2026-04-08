@@ -1,5 +1,6 @@
 """Conversions between ROS-adjacent data and domain objects."""
 
+import os
 import time
 
 import numpy as np
@@ -37,6 +38,16 @@ _OBSTACLE_TYPE_MAP = {
 }
 
 
+def _load_obstacle_id_filter():
+    raw_value = os.environ.get("REAL_CAR_OBSTACLE_ID_FILTER", "").strip()
+    if not raw_value:
+        return None
+    return {item.strip() for item in raw_value.split(",") if item.strip()}
+
+
+_OBSTACLE_ID_FILTER = _load_obstacle_id_filter()
+
+
 def new_observation() -> Observation:
     return Observation()
 
@@ -56,8 +67,8 @@ def build_observation_from_ros(ego, obstacles) -> Observation:
     observation.erase_object_info()
     for obstacle_type, obstacle_map in obstacles.items():
         for obstacle_id, msg in obstacle_map.items():
-            if obstacle_id != "5215":
-                break
+            if _OBSTACLE_ID_FILTER is not None and obstacle_id not in _OBSTACLE_ID_FILTER:
+                continue
 
             now_time = time.time()
             if np.abs(now_time - msg["time"]) > 2:

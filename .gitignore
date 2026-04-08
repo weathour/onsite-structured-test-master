@@ -6,8 +6,11 @@
 /build
 /testBin
 /dist
+/.manual_validation_logs
 
 *__pycache__
+*.pyc
+*.pyo
 
 # 输出文件
 /outputs/*

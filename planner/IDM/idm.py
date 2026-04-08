@@ -1071,6 +1071,7 @@ class IDM():
             planning_state.ref_waypoints = build_reference_waypoints(self.waypoints, dis_slow_id)
             paths, path_validity = self.lp.plan_paths(planning_state.goal_state_set, planning_state.ref_waypoints)
             paths = local_planner.transform_paths(paths, planning_state.ego_state)
+            best_index = int(len(paths) / 2)
             # if self.construction_logic:
             #     if construction_front and self_v < 1.3 * self.min_speed_set:
             #         # best_index = 1
@@ -1364,10 +1365,10 @@ class IDM():
                 self.lp,
                 best_path,
                 desired_speed,
-                ego_state,
-                current_speed,
+                planning_state.ego_state,
+                planning_state.current_speed,
                 self.bp._state == behavioural_planner.DECELERATE_TO_STOP,
-                lead_car_state,
+                planning_state.lead_car_state,
                 self.bp._follow_lead_vehicle,
             )
             print('desired_speed:', desired_speed)

@@ -130,3 +130,22 @@ Check in this order:
 - one captured `/debug/cicv_control_cmd` sample
 - `rosbag info` output
 - any traceback from `main.py`
+
+## 2026-04-08 Result
+
+The minimum Ubuntu validation path has now been executed successfully on local
+`Ubuntu-20.04 + ROS Noetic`.
+
+Observed result:
+
+- the smoke-test script completes
+- `main.py` runs end to end in the debug-topic flow
+- `/debug/cicv_control_cmd` emits messages during replay
+- current successful log set:
+  `D:\My_Research_data\programs\real-car\onsite-structured-test-master\.smoketest_logs\20260408-172431`
+
+Important limitation:
+
+- this is still a `debug` topic replay validation result, not direct vehicle
+  deployment clearance
+- see `docs/pre_drive_checklist.md` for the current `GO / NO-GO` gate
