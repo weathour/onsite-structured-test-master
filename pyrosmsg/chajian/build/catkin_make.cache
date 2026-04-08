@@ -1,0 +1,2 @@
+redis/msgs/common_msgs:redis/msgs/control_msgs:redis/msgs/device_msgs:redis/msgs/diag_msgs:redis/msgs/perception_msgs:redis/msgs/vrc_msgs
+-DCATKIN_DEVEL_PREFIX=/mnt/d/My_Research_data/programs/real-car/onsite-structured-test-master/pyrosmsg/chajian/devel -DCMAKE_INSTALL_PREFIX=/mnt/d/My_Research_data/programs/real-car/onsite-structured-test-master/pyrosmsg/chajian/install -G Unix Makefiles
